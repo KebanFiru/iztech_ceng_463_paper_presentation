@@ -1,0 +1,17 @@
+table,model_dataset,method,n,auroc,aupr,fpr95,paper_auroc,paper_aupr,paper_fpr95
+1,Qwen3-8B / Chinese SimpleQA,energy_notebook,3000,75.7,60.6,74.0,76.1,61.4,74.6
+1,Qwen3-8B / Chinese SimpleQA,entropy,3000,70.7,51.6,80.2,71.6,53.6,77.0
+1,Qwen3-8B / TriviaQA,energy_notebook,5000,79.0,83.1,69.5,74.8,79.2,74.7
+1,Qwen3-8B / TriviaQA,entropy,5000,71.2,74.6,76.0,69.6,73.5,79.1
+1,ERNIE-21B-A3B / Chinese SimpleQA,energy_notebook,3000,80.2,77.5,65.0,80.2,77.5,65.0
+1,ERNIE-21B-A3B / Chinese SimpleQA,entropy,3000,77.3,73.1,70.9,77.4,73.2,70.9
+1,ERNIE-21B-A3B / TriviaQA,energy_notebook,5000,81.0,89.9,63.7,81.0,89.9,63.7
+1,ERNIE-21B-A3B / TriviaQA,entropy,5000,75.2,85.1,69.9,75.1,85.0,69.9
+2,Qwen3-8B / Chinese SimpleQA,energy_notebook,1364,64.4,66.3,80.6,66.7,67.6,80.3
+2,Qwen3-8B / Chinese SimpleQA,entropy,1364,50.0,55.4,100.0,50.0,55.8,95.0
+2,Qwen3-8B / TriviaQA,energy_notebook,3375,67.7,85.5,83.2,62.1,81.6,86.9
+2,Qwen3-8B / TriviaQA,entropy,3375,50.0,76.1,100.0,50.0,75.1,95.0
+2,ERNIE-21B-A3B / Chinese SimpleQA,energy_notebook,1354,58.9,81.9,88.4,58.9,81.9,88.4
+2,ERNIE-21B-A3B / Chinese SimpleQA,entropy,1354,50.0,77.0,100.0,50.0,77.0,95.0
+2,ERNIE-21B-A3B / TriviaQA,energy_notebook,3642,65.8,91.4,83.4,65.8,91.4,83.4
+2,ERNIE-21B-A3B / TriviaQA,entropy,3642,50.0,85.9,100.0,50.0,85.9,95.0

@@ -1,0 +1,54 @@
+name: semantic-energy
+
+services:
+  ollama:
+    image: ollama/ollama:0.40.19
+    devices:
+      - nvidia.com/gpu=all          
+    environment:
+      OLLAMA_KEEP_ALIVE: 10m
+      OLLAMA_MAX_LOADED_MODELS: "1"
+    ports:
+      - "127.0.0.1:${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: semantic-energy-app:local
+    user: "1000:1000"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODELS: /ollama/models
+      GEN_MODEL: ${GEN_MODEL:-qwen3:8b}
+      JUDGE_MODEL: ${JUDGE_MODEL:-}
+      SE_THREADS: ${SE_THREADS:-0}
+      SE_DATA: /app/data
+    ports:
+      - "127.0.0.1:${APP_PORT:-8501}:8501"
+    volumes:
+      - data:/app/data              
+      - ./src:/app/src:ro,z
+      - ./app:/app/app:ro,z
+      - ./tests:/app/tests:ro,z
+      - ./scripts:/app/scripts:ro,z
+      - ./.streamlit:/app/.streamlit:ro,z
+      - ollama:/ollama:ro           
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  ollama:
+  data:
