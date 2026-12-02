@@ -37,7 +37,7 @@ def pull(model):
 def chatml_prompt(question, model):
     """Exact prompt string, so the scorer sees what Ollama saw (ChatML / Qwen only)."""
     if not model.split("/")[-1].lower().startswith("qwen"):
-        raise ValueError("Yalnızca Qwen (ChatML) modelleri destekleniyor: " + model)
+        raise ValueError("Only Qwen (ChatML) models are supported: " + model)
     think_off = "<think>\n\n</think>\n\n" if "qwen3" in model.lower() else ""
     return f"<|im_start|>user\n{question}{IM_END}\n<|im_start|>assistant\n{think_off}"
 

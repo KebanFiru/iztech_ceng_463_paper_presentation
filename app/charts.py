@@ -21,8 +21,8 @@ def _layout(fig, title, x, y, height=360):
 
 def paper_vs_ours(rows, metric_label, lower_better):
     """rows: [{group, series, value}] with series in a fixed order."""
-    style = {"Makale · Entropy": (ORANGE, "/"), "Biz · Entropy": (ORANGE, ""),
-             "Makale · Energy": (BLUE, "/"), "Biz · Energy": (BLUE, "")}
+    style = {"Paper · Entropy": (ORANGE, "/"), "Ours · Entropy": (ORANGE, ""),
+             "Paper · Energy": (BLUE, "/"), "Ours · Energy": (BLUE, "")}
     fig = go.Figure()
     for name, (color, shape) in style.items():
         pts = [r for r in rows if r["series"] == name]
@@ -31,7 +31,7 @@ def paper_vs_ours(rows, metric_label, lower_better):
                                                           fgcolor="white")),
                     text=[f"{r['value']:.1f}" for r in pts], textposition="outside")
     fig.update_layout(barmode="group", bargap=0.25, bargroupgap=0.08, barcornerradius=4)
-    title = f"{metric_label} (%) · {'düşük' if lower_better else 'yüksek'} daha iyi"
+    title = f"{metric_label} (%) · {'lower' if lower_better else 'higher'} is better"
     _layout(fig, title, None, None, 420)
     fig.update_yaxes(range=[0, 108])
     return fig
@@ -47,10 +47,10 @@ def curve(series, kind):
         fig.add_scatter(x=c[xk][idx], y=c[yk][idx], name=label, mode="lines",
                         line=dict(color=COLORS[method], width=2, dash=DASH.get(method, "solid")))
     if kind == "roc":
-        fig.add_scatter(x=[0, 1], y=[0, 1], name="Rastgele", mode="lines",
+        fig.add_scatter(x=[0, 1], y=[0, 1], name="Random", mode="lines",
                         line=dict(color=GRAY, width=1, dash="dash"))
-        return _layout(fig, "ROC eğrisi", "Yanlış pozitif oranı", "Doğru pozitif oranı", 440)
-    return _layout(fig, "Precision–Recall eğrisi", "Recall", "Precision", 440)
+        return _layout(fig, "ROC curve", "False positive rate", "True positive rate", 440)
+    return _layout(fig, "Precision–Recall curve", "Recall", "Precision", 440)
 
 
 def histogram(labels, scores, title, xlabel):
@@ -58,11 +58,11 @@ def histogram(labels, scores, title, xlabel):
     if len(scores):
         lo, hi = float(np.min(scores)), float(np.max(scores))
         bins = dict(start=lo, end=hi + 1e-9, size=(hi - lo) / 30 or 1)
-        for value, name, color in ((1, "Doğru", BLUE), (0, "Yanlış", ORANGE)):
+        for value, name, color in ((1, "Correct", BLUE), (0, "Wrong", ORANGE)):
             fig.add_histogram(x=scores[labels == value], name=name, xbins=bins,
                               histnorm="probability density", marker_color=color, opacity=0.65)
     fig.update_layout(barmode="overlay")
-    return _layout(fig, title, xlabel, "Yoğunluk")
+    return _layout(fig, title, xlabel, "Density")
 
 
 def bars(x, y, title, xlabel, ylabel, text=None):
@@ -89,4 +89,4 @@ def token_lines(samples):
         fig.add_scatter(x=list(range(len(logits))), y=logits, name=label, mode="lines+markers",
                         text=tokens, line=dict(color=color, width=2),
                         hovertemplate="%{x}: %{text}<br>logit %{y:.2f}")
-    return _layout(fig, "Token bazında logit", "Token sırası", "Logit")
+    return _layout(fig, "Logit per token", "Token position", "Logit")

@@ -1,123 +1,124 @@
 # Semantic Energy demo
 
-Ma ve ark., *Semantic Energy: Detecting LLM Hallucination Beyond Entropy*
-([arXiv:2508.14496](https://arxiv.org/abs/2508.14496),
-[yazarların reposu](https://github.com/MaHuanAAA/SemanticEnergy)) için yeniden üretim ve demo ortamı.
+Replication and demo environment for Ma et al., *Semantic Energy: Detecting LLM Hallucination
+Beyond Entropy* ([arXiv:2508.14496](https://arxiv.org/abs/2508.14496),
+[authors' repository](https://github.com/MaHuanAAA/SemanticEnergy)).
 
-## Amaç
+## Goal
 
-Bu makalenin bir kopyasını (replikasyon) oluşturmak ve yöntemin **iyi ve kötü yanlarını
-karşılaştırmak**. Ayrıntılı özet ve kanıtlar: **[docs/OZET.md](docs/OZET.md)**.
+Build a replication of the paper and **compare the strengths and weaknesses** of the method.
+Detailed summary and evidence: **[docs/SUMMARY.md](docs/SUMMARY.md)**.
 
-| İyi yanlar | Kötü yanlar / açık noktalar |
+| Strengths | Weaknesses / open points |
 |---|---|
-| Energy, dört model/veri kombinasyonunda da Entropy'yi geçiyor | Tüm sorulardaki skor büyük ölçüde küme büyüklüğüne dayanıyor |
-| ERNIE Energy sonuçları birebir tekrarlanıyor | Logit kullanmayan frekans entropisi, notebook'taki Entropy'den iyi: temel yöntem zayıf kalmış olabilir |
-| Entropy'nin kör kaldığı tek kümeli sorularda 8.9–17.7 puan üstün | O alt kümede mutlak başarı orta (AUROC 59–68) |
-| Mevcut hatta neredeyse ek maliyet yok | Örnekleme ve kümeleme maliyeti sürüyor; Qwen sonuçları birebir tutmuyor |
+| Energy beats Entropy in all four model/dataset combinations | The score over all questions relies largely on cluster size |
+| ERNIE Energy results replicate exactly | A frequency-only entropy beats the notebook's Entropy: the baseline may be weak |
+| 8.9–17.7 points better on single-cluster questions, where Entropy is blind | Absolute performance on that subset is moderate (AUROC 59–68) |
+| Almost no extra cost on an existing pipeline | Sampling and clustering costs remain; Qwen results do not match exactly |
 
-**Uzunluk kontrolü:** Entropy cevap uzunluğuna göre normalize edilince FPR@95'te Energy'yi geçiyor,
-AUROC farkı da küçülüyor (OZET, bölüm 4).
+**Length control:** when Entropy is normalised for answer length it beats Energy on FPR@95, and the
+AUROC gap shrinks (summary, section 4).
 
-Sonuçlar: [original_results/](original_results/README.md) (makalenin verisinden yeniden üretim),
-[local_results/](local_results/README.md) (yerel koşumuz). Hepsini üretmek için: `scripts/finish.sh`.
-Büyük veri dosyaları repoya eklenmez; `se.cli download` indirir.
+Results: [original_results/](original_results/README.md) (replication from the paper's data),
+[local_results/](local_results/README.md) (our local run). To produce everything: `scripts/finish.sh`.
+Large data files are not committed; `se.cli download` fetches them.
 
-## Kurulum
+## Setup
 
-Gerekenler: Docker + Compose; GPU için NVIDIA Container Toolkit (CDI).
-GPU yoksa `docker-compose.yml` içindeki `devices` satırlarını silin.
+Requirements: Docker + Compose; for the GPU, NVIDIA Container Toolkit (CDI).
+Without a GPU delete the `devices` lines in `docker-compose.yml`.
 
 ```bash
-cp .env.example .env                      # isteğe bağlı
+cp .env.example .env                      # optional
 docker compose up -d --build
-docker compose run --rm app python -m se.cli download    # yazar verisi, 131 MB (açılınca ~650 MB)
-docker compose run --rm app python -m se.cli pull        # qwen3:8b, ~5.2 GB (yalnız yerel deneyler için)
+docker compose run --rm app python -m se.cli download    # authors' data, 131 MB (~650 MB unpacked)
+docker compose run --rm app python -m se.cli pull        # qwen3:8b, ~5.2 GB (local experiments only)
 ```
 
-Arayüz: <http://localhost:8501> · durdurmak: `docker compose down`
+Dashboard: <http://localhost:8501> · stop with `docker compose down`.
+Downloaded data and run files live in the `data` Docker volume.
 
-## Kullanım
+## Usage
 
-| Komut (`docker compose run --rm app …`) | İş |
+| Command (`docker compose run --rm app …`) | Purpose |
 |---|---|
-| `python -m se.cli reproduce` | Tablo 1 ve 2'yi terminalde hesaplar (GPU gerekmez) |
-| `python -m se.cli run --n 20` | Yerel modelle 20 TriviaQA sorusu koşar |
-| `python -m se.cli run --n 20 --dataset csqa --name csqa20` | Çince veri seti |
-| `python scripts/analysis.py` | Kontrol deneyleri ve güven aralıkları |
-| `python scripts/compare_variants.py` | Tüm ön işleme seçeneklerini karşılaştırır |
-| `python -m pytest` | Testler |
+| `python -m se.cli reproduce` | Compute Tables 1 and 2 in the terminal (no GPU needed) |
+| `python -m se.cli run --n 20` | Run 20 TriviaQA questions with the local model |
+| `python -m se.cli run --n 20 --dataset csqa --name csqa20` | Chinese dataset |
+| `python scripts/analysis.py` | Control experiments and confidence intervals |
+| `python scripts/compare_variants.py` | Compare all preprocessing options |
+| `python -m pytest` | Tests |
 
-`run` her sorudan sonra `data/runs/<ad>.jsonl` dosyasına yazar; kesilirse aynı komutla devam eder.
-Yeni koşular sayfa yenilenince kenar çubuğunda görünür.
+`run` writes to `data/runs/<name>.jsonl` after every question; rerun the same command to resume.
+New runs appear in the sidebar after a page reload.
 
-Arayüz sekmeleri: makale/yeniden üretim karşılaştırması, ROC/PR ve skor dağılımları,
-kümeleme ve skor seçenekleri, soru ve token inceleyici, tek soruluk canlı deneme.
+Dashboard tabs: paper vs replication, ROC/PR and score distributions, clustering and scoring
+options, question and token inspector, single-question live demo.
 
-## Nasıl çalışıyor
+## How it works
 
 ```
-soru ──► Ollama (n örnek) ──► llama-cpp-python (aynı GGUF, ham logitler, CPU)
-                 │                              │
-                 └──► Ollama: kümeleme + doğru/yanlış ──► skorlar ──► AUROC / AUPR / FPR@95
+question ──► Ollama (n samples) ──► llama-cpp-python (same GGUF, raw logits, CPU)
+                   │                              │
+                   └──► Ollama: clustering + correct/wrong ──► scores ──► AUROC / AUPR / FPR@95
 ```
 
-Ollama API'si yalnızca log-olasılık verir; Semantic Energy ham logit ister. Bu yüzden her cevap
-aynı model dosyasıyla yeniden puanlanır. `check_mae` alanı iki motorun log-olasılık farkını tutar
-(ilk denemelerde ortalama 0.01–0.07).
+The Ollama API only returns log-probabilities, while Semantic Energy needs raw logits, so every
+answer is re-scored with the same model file. The `check_mae` field stores the log-probability gap
+between the two engines (0.01–0.07 on average in first trials).
 
-- **Semantic Energy skoru:** küme içindeki cevapların ortalama token logitlerinin toplamı;
-  en yüksek skorlu küme seçilir (yüksek = düşük enerji = güvenilir).
-- **Semantic Entropy skoru:** küme olasılıklarının entropisinin eksilisi.
-- Etiket, seçilen kümenin ilk cevabının doğruluğudur (yazar notebook'undaki gibi).
+- **Semantic Energy score:** sum of the mean token logits of the answers in a cluster; the highest
+  scoring cluster is chosen (high = low energy = reliable).
+- **Semantic Entropy score:** negative entropy of the cluster probabilities.
+- The label is the correctness of the chosen cluster's first answer (as in the authors' notebook).
 
-## Yeniden üretim notları
+## Replication notes
 
-`reproduce` çıktısı, AUROC (%):
+`reproduce` output, AUROC (%):
 
-| Model / veri | Energy: makale → biz | Entropy: makale → biz |
+| Model / dataset | Energy: paper → ours | Entropy: paper → ours |
 |---|---|---|
 | ERNIE / CSQA | 80.2 → 80.2 | 77.4 → 77.3 |
 | ERNIE / TriviaQA | 81.0 → 81.0 | 75.1 → 75.2 |
 | Qwen3 / CSQA | 76.1 → 75.7 | 71.6 → 70.7 |
 | Qwen3 / TriviaQA | 74.8 → 79.0 | 69.6 → 71.2 |
 
-- **ERNIE:** notebook'un token kesmesiyle (ilk iki token'dan sonraki ilk `23` id'sinde) Energy
-  değerleri Tablo 1 ve 2'de birebir aynı.
-- **Qwen3:** birebir tutmuyor. Arşivde 10 örneğin 9'u var ve küme dosyalarında tekrarlı satırlar
-  bulunuyor. Notebook küme satırını sıra numarasıyla okuyor; biz soru kimliğiyle eşliyoruz
-  (`position` seçeneği TriviaQA'da makaleye yaklaşır, CSQA'da sonucu bozar). Farkın nedeni kesin değil.
-- **Tek kümeli Entropy FPR@95:** tüm skorlar eşit olduğundan bizde 100, makalede 95.
-- **Küme toplamı önemli:** toplam yerine küme *ortalaması* kullanılırsa Qwen3/CSQA'da AUROC
-  75.7'den 58.9'a düşer. Yani tüm sorulardaki üstünlüğün bir kısmı küme büyüklüğünden gelir.
-  Tek kümeli sorularda ikisi aynıdır.
+- **ERNIE:** with the notebook's token truncation (at the first id `23` after the first two tokens)
+  Energy values are identical in Tables 1 and 2.
+- **Qwen3:** not exact. The archive holds 9 of the 10 samples and the cluster files contain repeated
+  rows. The notebook reads cluster rows by position; we match them by question id (the `position`
+  option gets closer to the paper on TriviaQA but breaks CSQA). The cause is not certain.
+- **Single-cluster Entropy FPR@95:** all scores are equal, so we get 100 where the paper says 95.
+- **The cluster sum matters:** using the cluster *mean* instead drops Qwen3/CSQA AUROC from 75.7 to
+  58.9, so part of the advantage over all questions comes from cluster size. On single-cluster
+  questions the two are identical.
 
-## Yerel deneylerin makaleden farkları
+## How local experiments differ from the paper
 
-Yerel sayılar makaleyle doğrudan karşılaştırılamaz:
+Local numbers are not directly comparable with the paper:
 
-- Model Ollama'nın 4-bit (Q4_K_M) Qwen3-8B'si.
-- Kümeleme/etiketleme `TIGER-Lab/general-verifier` yerine `JUDGE_MODEL` ile yapılır
-  (varsayılan: üretici modelin kendisi). Yazar etiketleriyle uyumu aşağıdaki tabloda.
-- Cevaplar `--max-tokens` (128) ile sınırlıdır.
-- Entropy olasılıkları sıcaklıkla ölçeklenir, top-k/top-p süzmesi uygulanmaz.
-- Küçük koşularda (n < 100) AUROC çok gürültülüdür.
-- Yalnızca Qwen (ChatML) modelleri; `qwen3:4b` "thinking" sürümü olduğundan uygun değil.
+- The model is Ollama's 4-bit (Q4_K_M) Qwen3-8B.
+- Clustering and labelling use `JUDGE_MODEL` (default: the generator itself) instead of
+  `TIGER-Lab/general-verifier`.
+- Answers are limited to `--max-tokens` (128).
+- Entropy probabilities are temperature-scaled, without top-k/top-p filtering.
+- AUROC is very noisy for small runs (n < 100).
+- Only Qwen (ChatML) models; `qwen3:4b` is a "thinking"-only build and is not suitable.
 
-### Hakem modelinin güvenilirliği
+### Reliability of the judge model
 
-`python scripts/judge_check.py` (`--dataset csqa`), `qwen3:8b` hakem, 60'ar örnek, yazarların
-Qwen verisi, her sınıftan eşit sayıda:
+`python scripts/judge_check.py` (`--dataset csqa`), `qwen3:8b` as judge, 60 examples each from the
+authors' Qwen data, balanced between classes:
 
-| Veri | Doğru/yanlış uyumu | Aynı/farklı küme uyumu |
+| Dataset | Correct/wrong agreement | Same/different cluster agreement |
 |---|---|---|
 | TriviaQA | 59/60 | 51/60 |
 | CSQA | 48/60 | 38/60 |
 
-TriviaQA'da etiketler yazarlarınkine yakın; kümeleme daha gürültülü. CSQA'da (özellikle kümeleme)
-zayıf, bu yüzden yerel CSQA sonuçlarına güvenmeyin. Yazar etiketleri de kusursuz olmayabilir.
+On TriviaQA the labels are close to the authors'; clustering is noisier. On CSQA (especially
+clustering) agreement is weak, so do not trust local CSQA results.
 
-**Bellek:** terminalde `run` sürerken "Canlı deneme" sekmesini kullanmayın; llama.cpp modelin
-ikinci bir kopyasını (~5 GB) yükler.
+**Memory:** do not use the "Live demo" tab while `run` is going in a terminal; llama.cpp would load
+a second copy of the model (~5 GB).
 
-Yazar reposunda lisans dosyası yoktu; indirilen veri `data/` altında kalır ve git'e eklenmez.
+The authors' repository had no license file; the downloaded data is not added to git.

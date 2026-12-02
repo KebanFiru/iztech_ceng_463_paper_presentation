@@ -11,7 +11,7 @@ docker compose up -d || exit 1
 step download;         run python -m se.cli download || exit 1
 step tests;            run python -m pytest -q; tests=$?
 step original_results; run python scripts/export_results.py original; original=$?
-step "yerel deney";    run python -m se.cli run --n 20 --samples 10 --name qwen3-8b_triviaqa_20; local_run=$?
+step "local experiment";    run python -m se.cli run --n 20 --samples 10 --name qwen3-8b_triviaqa_20; local_run=$?
 step local_results;    run python scripts/export_results.py local; local_export=$?
 step git;              git status --short
-step "BİTTİ: tests=$tests original=$original run=$local_run local=$local_export (0 = başarılı)"
+step "DONE: tests=$tests original=$original run=$local_run local=$local_export (0 = success)"

@@ -15,7 +15,7 @@ CLUSTER_FILES = {
 }
 LIMITS = {"csqa": 3000, "triviaqa": 5000}
 EOS = {"ernie": 2, "qwen": 151645}
-# How token sequences are cut before averaging; see README "Yeniden üretim notları".
+# How token sequences are cut before averaging; see README "Replication notes".
 TRUNCATIONS = ("full", "before_eos", "notebook")
 # (truncation, cluster alignment) used by default: the notebook's own settings for
 # ERNIE (reproduces Energy exactly); full sequences and id alignment for Qwen.
@@ -42,7 +42,7 @@ def extract():
     if config.AUTHORS.exists():
         return
     if not config.AUTHORS_RAW.exists():
-        raise FileNotFoundError(f"{config.AUTHORS_RAW} yok; önce: python -m se.cli download")
+        raise FileNotFoundError(f"{config.AUTHORS_RAW} is missing; first run: python -m se.cli download")
     with tarfile.open(config.AUTHORS_RAW) as tar:
         tar.extractall(config.AUTHORS.parent, filter="data")
 

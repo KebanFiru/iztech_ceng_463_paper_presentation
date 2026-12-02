@@ -1,19 +1,19 @@
-# Yerel deney sonuçları (bizim koşumuz)
+# Local experiment results (our own run)
 
-Makale **Semantic Energy: Detecting LLM Hallucination Beyond Entropy** yöntemi, yerel 4-bit qwen3:8b (Ollama + llama.cpp) ile. Bunlar makalenin sonuçları **değildir**. Soru sayısı çok az olduğundan yöntemler hakkında sonuç çıkarılamaz; etiketler yerel hakem modelinden gelir.
+The method of **Semantic Energy: Detecting LLM Hallucination Beyond Entropy** with a local 4-bit qwen3:8b (Ollama + llama.cpp). These are **not** the paper's results. There are far too few questions to draw conclusions about the methods, and the labels come from a local judge model.
 
 ## qwen3-8b_triviaqa_20
 
-20 soru, 200 cevap; doğru oranı %49.0
+20 questions, 200 answers; 49.0% correct
 
-| Yöntem | n | AUROC | AUPR | FPR@95 |
+| Method | n | AUROC | AUPR | FPR@95 |
 |---|---|---|---|---|
-| Semantic Energy (yazar notebook'u) | 20 | 81.8 | 87.4 | 55.6 |
-| Semantic Entropy (yazar notebook'u) | 20 | 79.8 | 89.3 | 88.9 |
-| Energy, küme ortalaması | 20 | 66.7 | 66.6 | 77.8 |
-| Entropy, uzunluğa göre normalize | 20 | 78.8 | 86.3 | 66.7 |
-| Ort. log-olasılık, kümelemesiz (ilk örnek) | 20 | 78.0 | 84.6 | 70.0 |
-| Yalnız küme büyüklüğü (logit yok) | 20 | 81.3 | 86.3 | 66.7 |
-| Entropy, küme frekansından (olasılık yok) | 20 | 77.8 | 84.6 | 66.7 |
-| Energy, kümelemesiz (ilk örnek) | 20 | 86.0 | 87.0 | 40.0 |
-| Olasılık, kümelemesiz (ilk örnek) | 20 | 86.0 | 83.8 | 40.0 |
+| Semantic Energy (authors' notebook) | 20 | 81.8 | 87.4 | 55.6 |
+| Semantic Entropy (authors' notebook) | 20 | 79.8 | 89.3 | 88.9 |
+| Energy, cluster mean | 20 | 66.7 | 66.6 | 77.8 |
+| Entropy, length-normalised | 20 | 78.8 | 86.3 | 66.7 |
+| Mean log-prob, no clustering (first sample) | 20 | 78.0 | 84.6 | 70.0 |
+| Cluster size only (no logits) | 20 | 81.3 | 86.3 | 66.7 |
+| Entropy from cluster frequency (no probabilities) | 20 | 77.8 | 84.6 | 66.7 |
+| Energy, no clustering (first sample) | 20 | 86.0 | 87.0 | 40.0 |
+| Probability, no clustering (first sample) | 20 | 86.0 | 83.8 | 40.0 |

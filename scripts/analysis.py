@@ -1,4 +1,4 @@
-"""Evidence behind docs/OZET.md: controls the paper's comparison does not include."""
+"""Evidence behind docs/SUMMARY.md: controls the paper's comparison does not include."""
 import numpy as np
 
 from se import authors, paper
@@ -12,9 +12,9 @@ def main():
     for key in paper.TABLE1:
         recs = authors.load(*key, *authors.DEFAULTS[key[0]])
         probs_one = np.mean([s["logprob"] == 0 for r in recs for s in r["samples"]])
-        print(f"\n=== {key[0]} / {key[1]}  (tüm olasılıkları 1.0 olan cevap oranı: {100 * probs_one:.1f}%)")
+        print(f"\n=== {key[0]} / {key[1]}  (share of answers whose probabilities are all 1.0: {100 * probs_one:.1f}%)")
         for single in (False, True):
-            print(" tek küme" if single else " tüm sorular")
+            print(" single cluster" if single else " all questions")
             got = {}
             for method in METHODS:
                 labels, scores, ids = evaluate_arrays(recs, method, single_cluster_only=single)
@@ -32,8 +32,8 @@ def main():
                     k = rng.integers(0, len(la), len(la))
                     diff.append(compute_metrics(la[k], sa[k])["auroc"] - compute_metrics(lb[k], sb[k])["auroc"])
                 lo, hi = np.percentile(diff, [2.5, 97.5])
-                print(f"   energy - {other}: %95 GA [{100 * lo:+.1f}, {100 * hi:+.1f}]  "
-                      f"etiket farklı soru: {100 * np.mean(la != lb):.1f}%")
+                print(f"   energy - {other}: 95% CI [{100 * lo:+.1f}, {100 * hi:+.1f}]  "
+                      f"questions with different labels: {100 * np.mean(la != lb):.1f}%")
 
 
 if __name__ == "__main__":

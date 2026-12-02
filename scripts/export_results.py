@@ -84,38 +84,38 @@ def original(out):
         fig.suptitle(NAMES[key])
         save(fig, out / f"curves_{stem}.png")
     t1 = rows[rows.table == 1]
-    lines = ["| Model / veri | Yöntem | AUROC (makale → biz) | AUPR | FPR@95 |", "|---|---|---|---|---|"]
+    lines = ["| Model / dataset | Method | AUROC (paper → ours) | AUPR | FPR@95 |", "|---|---|---|---|---|"]
     for r in t1.itertuples():
         lines.append(f"| {r.model_dataset} | {r.method} | {r.paper_auroc} → {r.auroc} | "
                      f"{r.paper_aupr} → {r.aupr} | {r.paper_fpr95} → {r.fpr95} |")
-    (out / "README.md").write_text(f"""# Orijinal makalenin sonuçları (yeniden üretim)
+    (out / "README.md").write_text(f"""# Results of the original paper (replication)
 
-Makale: **{TITLE}**, Ma ve ark., [arXiv:2508.14496](https://arxiv.org/abs/2508.14496).
-Yazarların reposu: <https://github.com/MaHuanAAA/SemanticEnergy>
+Paper: **{TITLE}**, Ma et al., [arXiv:2508.14496](https://arxiv.org/abs/2508.14496).
+Authors' repository: <https://github.com/MaHuanAAA/SemanticEnergy>
 
-Bu klasör **orijinal makaleye** aittir: veriler yazarların yayımladığı ara çıktılardır
-(`cache_data.tar.gz`: cevaplar, logitler, etiketler, kümeler). Grafikler ve CSV'ler bu veriden
-**bizim kodumuzla yeniden hesaplanmıştır**; makaleden kopyalanmış şekiller değildir.
-`paper_*` sütunları ve "paper" çubukları makalede bildirilen değerlerdir.
+This folder belongs to the **original paper**: the data are the intermediate outputs published by
+its authors (`cache_data.tar.gz`: answers, logits, labels, clusters). The plots and CSV files were
+**recomputed from that data with our code**; they are not figures copied from the paper.
+The `paper_*` columns and the "paper" bars are the values reported in the paper.
 
-## Tablo 1
+## Table 1
 
 {chr(10).join(lines)}
 
 ![AUROC](table1_auroc.png)
 
-![Tek kümeli sorular](table2_auroc.png)
+![Single-cluster questions](table2_auroc.png)
 
-## Dosyalar
+## Files
 
-- `tables_1_2.csv`: Tablo 1 ve 2, makale ve yeniden üretim
-- `all_methods.csv`: bizim eklediğimiz kontrol skorları dahil tüm yöntemler
-- `table*_*.png`: karşılaştırma grafikleri
-- `curves_*.png`: ROC, Precision-Recall ve skor dağılımları
+- `tables_1_2.csv`: Tables 1 and 2, paper and replication
+- `all_methods.csv`: all methods, including the control scores we added
+- `table*_*.png`: comparison charts
+- `curves_*.png`: ROC, Precision-Recall and score distributions
 
-Yorum ve sınırlılıklar: [../docs/OZET.md](../docs/OZET.md)
+Discussion and limitations: [../docs/SUMMARY.md](../docs/SUMMARY.md)
 
-Yeniden üretmek için: `scripts/finish.sh`
+To regenerate: `scripts/finish.sh`
 """, encoding="utf-8")
 
 
@@ -126,22 +126,22 @@ def local(out):
         records = read_records(f)
         shutil.copyfile(f, out / f.name)
         samples = [s for r in records for s in r["samples"]]
-        lines += [f"## {f.stem}", "", f"{len(records)} soru, {len(samples)} cevap; doğru oranı "
-                  f"%{100 * np.mean([bool(s['correct']) for s in samples]):.1f}", "",
-                  "| Yöntem | n | AUROC | AUPR | FPR@95 |", "|---|---|---|---|---|"]
+        lines += [f"## {f.stem}", "", f"{len(records)} questions, {len(samples)} answers; "
+                  f"{100 * np.mean([bool(s['correct']) for s in samples]):.1f}% correct", "",
+                  "| Method | n | AUROC | AUPR | FPR@95 |", "|---|---|---|---|---|"]
         for method in METHODS:
             m = compute_metrics(*evaluate_arrays(records, method, underflow=False)[:2])
             lines.append(f"| {METHODS[method]} | {m['n']} | " + " | ".join(
                 f"{100 * m[k]:.1f}" for k in ("auroc", "aupr", "fpr95")) + " |")
         lines.append("")
     (out / "README.md").write_text(
-        f"# Yerel deney sonuçları (bizim koşumuz)\n\nMakale **{TITLE}** yöntemi, yerel 4-bit "
-        "qwen3:8b (Ollama + llama.cpp) ile. Bunlar makalenin sonuçları **değildir**. Soru sayısı çok "
-        "az olduğundan yöntemler hakkında sonuç çıkarılamaz; etiketler yerel hakem modelinden gelir.\n\n"
+        f"# Local experiment results (our own run)\n\nThe method of **{TITLE}** with a local 4-bit "
+        "qwen3:8b (Ollama + llama.cpp). These are **not** the paper's results. There are far too few "
+        "questions to draw conclusions about the methods, and the labels come from a local judge model.\n\n"
         + "\n".join(lines), encoding="utf-8")
 
 
 if __name__ == "__main__":
     target = Path("/app") / f"{sys.argv[1]}_results"
     {"original": original, "local": local}[sys.argv[1]](target)
-    print("yazıldı:", target)
+    print("written:", target)

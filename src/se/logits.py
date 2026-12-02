@@ -36,7 +36,7 @@ class LogitScorer:
         head = self._tok(prompt.encode(), True)
         body = self._tok(answer, False) + (self.eos if add_eos else [])
         if not body:
-            raise ValueError("boş cevap")
+            raise ValueError("empty answer")
         tokens = head + body
         if len(tokens) > self.llm.n_ctx():
             raise ValueError(f"{len(tokens)} token > n_ctx={self.llm.n_ctx()}")

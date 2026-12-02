@@ -35,21 +35,21 @@ def download(_):
                 f.write(block)
         part.replace(path)
     if sha256(path) != SHA256:
-        raise SystemExit(f"{path}: SHA-256 uyuşmuyor; dosyayı silip yeniden indirin.")
+        raise SystemExit(f"{path}: SHA-256 mismatch; delete the file and download it again.")
     authors.extract()
-    print("Yazar verisi hazır:", config.AUTHORS)
+    print("Authors' data ready:", config.AUTHORS)
 
 
 def reproduce(_):
     for number, table, single in ((1, paper.TABLE1, False), (2, paper.TABLE2, True)):
-        print(f"\nTablo {number}  (AUROC / AUPR / FPR95, %)")
+        print(f"\nTable {number}  (AUROC / AUPR / FPR95, %)")
         for model, dataset in table:
             recs = authors.load(model, dataset, *authors.DEFAULTS[model])
             for method, key in (("energy_notebook", "energy"), ("entropy", "entropy")):
                 m = evaluate(recs, method, single_cluster_only=single)
                 ours = " ".join(f"{100 * m[k]:5.1f}" for k in ("auroc", "aupr", "fpr95"))
                 ref = " ".join(f"{v:5.1f}" for v in table[(model, dataset)][key])
-                print(f"{model:6}{dataset:9}{key:8} n={m['n']:5}  biz {ours}   makale {ref}")
+                print(f"{model:6}{dataset:9}{key:8} n={m['n']:5}  ours {ours}   paper {ref}")
 
 
 def pull(args):
@@ -66,7 +66,7 @@ def pull(args):
 
 def run_path(name):
     if not re.fullmatch(r"[\w.-]+", name):
-        raise SystemExit("Koşu adı yalnızca harf, rakam, '.', '_' ve '-' içerebilir.")
+        raise SystemExit("A run name may only contain letters, digits, '.', '_' and '-'.")
     return config.RUNS / f"{name}.jsonl"
 
 
@@ -84,7 +84,7 @@ def run(args):
                 "samples": args.samples, "temperature": args.temperature,
                 "max_tokens": args.max_tokens, "seed": args.seed}
     if done and done[0].get("settings") != settings:
-        raise SystemExit(f"{out} farklı ayarlarla üretilmiş; --name ile yeni bir ad verin.")
+        raise SystemExit(f"{out} was produced with different settings; pass a new name with --name.")
     seen = {r["id"] for r in done}
     scorer = LogitScorer(args.model, n_gpu_layers=args.gpu_layers)
     todo = [r for r in chosen if r["id"] not in seen]
@@ -98,10 +98,10 @@ def run(args):
         write_records(out, done)  # resumable after every question
         eta = (time.time() - start) / i * (len(todo) - i)
         mae = [s["check_mae"] for s in rec["samples"] if s["check_mae"] is not None]
-        print(f"[{i}/{len(todo)}] küme={len(rec['clusters'])} "
-              f"doğru={sum(bool(s['correct']) for s in rec['samples'])}/{args.samples} "
-              f"logprob farkı={sum(mae) / max(len(mae), 1):.3f} kalan≈{eta / 60:.1f} dk", flush=True)
-    print("Sonuç:", out)
+        print(f"[{i}/{len(todo)}] clusters={len(rec['clusters'])} "
+              f"correct={sum(bool(s['correct']) for s in rec['samples'])}/{args.samples} "
+              f"logprob gap={sum(mae) / max(len(mae), 1):.3f} remaining≈{eta / 60:.1f} min", flush=True)
+    print("Result:", out)
     for method in ("energy_notebook", "entropy"):
         m = evaluate(done, method, underflow=False)
         print(method, {k: round(v, 3) for k, v in m.items()})
@@ -110,14 +110,14 @@ def run(args):
 def main():
     p = argparse.ArgumentParser(prog="se")
     sub = p.add_subparsers(required=True)
-    sub.add_parser("download", help="yazarların ara çıktılarını indir").set_defaults(fn=download)
-    sub.add_parser("reproduce", help="Tablo 1 ve 2'yi yeniden hesapla").set_defaults(fn=reproduce)
-    q = sub.add_parser("pull", help="Ollama modeli indir")
+    sub.add_parser("download", help="download the authors' intermediate outputs").set_defaults(fn=download)
+    sub.add_parser("reproduce", help="recompute Tables 1 and 2").set_defaults(fn=reproduce)
+    q = sub.add_parser("pull", help="pull an Ollama model")
     q.add_argument("model", nargs="?", default=config.GEN_MODEL)
     q.set_defaults(fn=pull)
-    q = sub.add_parser("run", help="yerel modelle deney koş")
+    q = sub.add_parser("run", help="run an experiment with a local model")
     q.add_argument("--dataset", choices=["triviaqa", "csqa"], default="triviaqa")
-    q.add_argument("--n", type=int, default=20, help="soru sayısı")
+    q.add_argument("--n", type=int, default=20, help="number of questions")
     q.add_argument("--samples", type=int, default=10)
     q.add_argument("--model", default=config.GEN_MODEL)
     q.add_argument("--judge", default=config.JUDGE_MODEL)

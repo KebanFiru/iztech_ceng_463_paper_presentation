@@ -1,16 +1,16 @@
-# Orijinal makalenin sonuçları (yeniden üretim)
+# Results of the original paper (replication)
 
-Makale: **Semantic Energy: Detecting LLM Hallucination Beyond Entropy**, Ma ve ark., [arXiv:2508.14496](https://arxiv.org/abs/2508.14496).
-Yazarların reposu: <https://github.com/MaHuanAAA/SemanticEnergy>
+Paper: **Semantic Energy: Detecting LLM Hallucination Beyond Entropy**, Ma et al., [arXiv:2508.14496](https://arxiv.org/abs/2508.14496).
+Authors' repository: <https://github.com/MaHuanAAA/SemanticEnergy>
 
-Bu klasör **orijinal makaleye** aittir: veriler yazarların yayımladığı ara çıktılardır
-(`cache_data.tar.gz`: cevaplar, logitler, etiketler, kümeler). Grafikler ve CSV'ler bu veriden
-**bizim kodumuzla yeniden hesaplanmıştır**; makaleden kopyalanmış şekiller değildir.
-`paper_*` sütunları ve "paper" çubukları makalede bildirilen değerlerdir.
+This folder belongs to the **original paper**: the data are the intermediate outputs published by
+its authors (`cache_data.tar.gz`: answers, logits, labels, clusters). The plots and CSV files were
+**recomputed from that data with our code**; they are not figures copied from the paper.
+The `paper_*` columns and the "paper" bars are the values reported in the paper.
 
-## Tablo 1
+## Table 1
 
-| Model / veri | Yöntem | AUROC (makale → biz) | AUPR | FPR@95 |
+| Model / dataset | Method | AUROC (paper → ours) | AUPR | FPR@95 |
 |---|---|---|---|---|
 | Qwen3-8B / Chinese SimpleQA | energy_notebook | 76.1 → 75.7 | 61.4 → 60.6 | 74.6 → 74.0 |
 | Qwen3-8B / Chinese SimpleQA | entropy | 71.6 → 70.7 | 53.6 → 51.6 | 77.0 → 80.2 |
@@ -23,15 +23,15 @@ Bu klasör **orijinal makaleye** aittir: veriler yazarların yayımladığı ara
 
 ![AUROC](table1_auroc.png)
 
-![Tek kümeli sorular](table2_auroc.png)
+![Single-cluster questions](table2_auroc.png)
 
-## Dosyalar
+## Files
 
-- `tables_1_2.csv`: Tablo 1 ve 2, makale ve yeniden üretim
-- `all_methods.csv`: bizim eklediğimiz kontrol skorları dahil tüm yöntemler
-- `table*_*.png`: karşılaştırma grafikleri
-- `curves_*.png`: ROC, Precision-Recall ve skor dağılımları
+- `tables_1_2.csv`: Tables 1 and 2, paper and replication
+- `all_methods.csv`: all methods, including the control scores we added
+- `table*_*.png`: comparison charts
+- `curves_*.png`: ROC, Precision-Recall and score distributions
 
-Yorum ve sınırlılıklar: [../docs/OZET.md](../docs/OZET.md)
+Discussion and limitations: [../docs/SUMMARY.md](../docs/SUMMARY.md)
 
-Yeniden üretmek için: `scripts/finish.sh`
+To regenerate: `scripts/finish.sh`

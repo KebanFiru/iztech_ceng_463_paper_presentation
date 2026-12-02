@@ -8,15 +8,15 @@ import math
 import numpy as np
 
 METHODS = {
-    "energy_notebook": "Semantic Energy (yazar notebook'u)",
-    "entropy": "Semantic Entropy (yazar notebook'u)",
-    "energy_cluster_mean": "Energy, küme ortalaması",
-    "entropy_lennorm": "Entropy, uzunluğa göre normalize",
-    "meanlogprob_no_cluster": "Ort. log-olasılık, kümelemesiz (ilk örnek)",
-    "cluster_size": "Yalnız küme büyüklüğü (logit yok)",
-    "count_entropy": "Entropy, küme frekansından (olasılık yok)",
-    "energy_no_cluster": "Energy, kümelemesiz (ilk örnek)",
-    "entropy_no_cluster": "Olasılık, kümelemesiz (ilk örnek)",
+    "energy_notebook": "Semantic Energy (authors' notebook)",
+    "entropy": "Semantic Entropy (authors' notebook)",
+    "energy_cluster_mean": "Energy, cluster mean",
+    "entropy_lennorm": "Entropy, length-normalised",
+    "meanlogprob_no_cluster": "Mean log-prob, no clustering (first sample)",
+    "cluster_size": "Cluster size only (no logits)",
+    "count_entropy": "Entropy from cluster frequency (no probabilities)",
+    "energy_no_cluster": "Energy, no clustering (first sample)",
+    "entropy_no_cluster": "Probability, no clustering (first sample)",
 }
 
 
