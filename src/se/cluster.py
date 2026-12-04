@@ -1,6 +1,4 @@
 """Semantic clustering and correctness judging with a local verifier model."""
-from . import ollama
-
 # Prompt from the authors' README (they use TIGER-Lab/general-verifier).
 PROMPT = """### Question: {question}
 
@@ -18,11 +16,19 @@ def parse_decision(text) -> bool:
     return "yes" in tail
 
 
-def make_verifier(model):
-    def same(question, truth, answer):
-        return parse_decision(ollama.chat(model, PROMPT.format(
-            question=question, truth=truth, answer=answer)))
-    return same
+class Verifier:
+    """`same(question, reference, answer)` backed by an LLM; the client is injected."""
+
+    def __init__(self, client, model):
+        self.client = client
+        self.model = model
+
+    def raw(self, question, truth, answer) -> str:
+        return self.client.chat(self.model, PROMPT.format(
+            question=question, truth=truth, answer=answer))
+
+    def __call__(self, question, truth, answer) -> bool:
+        return parse_decision(self.raw(question, truth, answer))
 
 
 def greedy_clusters(question, answers, same):

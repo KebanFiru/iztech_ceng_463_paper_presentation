@@ -1,4 +1,4 @@
-"""Minimal Ollama REST client: sampling, judging, locating model files."""
+"""Ollama: REST client, ChatML prompt, and locating model files on disk."""
 import json
 from pathlib import Path
 
@@ -9,29 +9,48 @@ from . import config
 IM_END = "<|im_end|>"
 
 
-def _post(path, payload, timeout=900):
-    r = requests.post(config.OLLAMA_URL + path, json=payload, timeout=timeout)
-    if not r.ok:
-        raise RuntimeError(f"Ollama {path}: {r.status_code} {r.text[:300]}")
-    return r.json()
+class OllamaClient:
+    """REST calls only; the server address is injected."""
 
+    def __init__(self, url: str | None = None):
+        self.url = url or config.OLLAMA_URL
 
-def installed_models() -> list[str]:
-    r = requests.get(config.OLLAMA_URL + "/api/tags", timeout=10)
-    r.raise_for_status()
-    return [m["name"] for m in r.json()["models"]]
+    def _post(self, path, payload, timeout=900):
+        r = requests.post(self.url + path, json=payload, timeout=timeout)
+        if not r.ok:
+            raise RuntimeError(f"Ollama {path}: {r.status_code} {r.text[:300]}")
+        return r.json()
 
-
-def pull(model):
-    with requests.post(config.OLLAMA_URL + "/api/pull", json={"model": model}, stream=True,
-                       timeout=None) as r:
+    def installed_models(self) -> list[str]:
+        r = requests.get(self.url + "/api/tags", timeout=10)
         r.raise_for_status()
-        for line in r.iter_lines():
-            if line:
-                msg = json.loads(line)
-                if "error" in msg:
-                    raise RuntimeError(msg["error"])
-                yield msg
+        return [m["name"] for m in r.json()["models"]]
+
+    def pull(self, model):
+        with requests.post(self.url + "/api/pull", json={"model": model}, stream=True,
+                           timeout=None) as r:
+            r.raise_for_status()
+            for line in r.iter_lines():
+                if line:
+                    msg = json.loads(line)
+                    if "error" in msg:
+                        raise RuntimeError(msg["error"])
+                    yield msg
+
+    def generate(self, model, prompt, seed, temperature=0.6, top_p=0.95, top_k=20,
+                 max_tokens=128, num_ctx=2048) -> dict:
+        return self._post("/api/generate", {
+            "model": model, "prompt": prompt, "raw": True, "stream": False, "logprobs": True,
+            "options": {"temperature": temperature, "top_p": top_p, "top_k": top_k, "seed": seed,
+                        "num_predict": max_tokens, "num_ctx": num_ctx, "stop": [IM_END]},
+        })
+
+    def chat(self, model, content, max_tokens=24) -> str:
+        return self._post("/api/chat", {
+            "model": model, "stream": False, "think": False,
+            "messages": [{"role": "user", "content": content}],
+            "options": {"temperature": 0, "num_predict": max_tokens, "seed": 0, "num_ctx": 2048},
+        })["message"]["content"]
 
 
 def chatml_prompt(question, model):
@@ -40,27 +59,6 @@ def chatml_prompt(question, model):
         raise ValueError("Only Qwen (ChatML) models are supported: " + model)
     think_off = "<think>\n\n</think>\n\n" if "qwen3" in model.lower() else ""
     return f"<|im_start|>user\n{question}{IM_END}\n<|im_start|>assistant\n{think_off}"
-
-
-def generate(model, prompt, seed, temperature=0.6, top_p=0.95, top_k=20, max_tokens=128,
-             num_ctx=2048) -> dict:
-    return _post("/api/generate", {
-        "model": model, "prompt": prompt, "raw": True, "stream": False, "logprobs": True,
-        "options": {"temperature": temperature, "top_p": top_p, "top_k": top_k, "seed": seed,
-                    "num_predict": max_tokens, "num_ctx": num_ctx, "stop": [IM_END]},
-    })
-
-
-def chat(model, content, max_tokens=24) -> str:
-    return _post("/api/chat", {
-        "model": model, "stream": False, "think": False,
-        "messages": [{"role": "user", "content": content}],
-        "options": {"temperature": 0, "num_predict": max_tokens, "seed": 0, "num_ctx": 2048},
-    })["message"]["content"]
-
-
-def unload(model):
-    _post("/api/generate", {"model": model, "keep_alive": 0})
 
 
 def model_blob(model, root: Path | None = None) -> Path:

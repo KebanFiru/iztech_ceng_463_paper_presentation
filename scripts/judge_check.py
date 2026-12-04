@@ -6,7 +6,8 @@ Uses cached Qwen answers: correctness against `correct`, clustering as pairwise
 import argparse
 import random
 
-from se import authors, cluster, config, ollama
+from se import authors, cluster, config
+from se.ollama import OllamaClient
 from se.scoring import valid_clusters
 
 
@@ -19,7 +20,7 @@ def main():
     args = p.parse_args()
     records = authors.load("qwen", args.dataset, *authors.DEFAULTS["qwen"])
     rng = random.Random(0)
-    same = cluster.make_verifier(args.judge)
+    same = cluster.Verifier(OllamaClient(), args.judge)
 
     pool = [(r, s) for r in records for s in r["samples"] if s["correct"] is not None and r["truth"]]
     # half correct, half wrong, so a judge that always says one thing scores 50%
@@ -53,8 +54,7 @@ def main():
     print(f"cluster pair agreement: {sum(agree.values())}/{sum(map(len, pairs.values()))}  "
           f"(same {agree[True]}/{len(pairs[True])}, different {agree[False]}/{len(pairs[False])})")
     r, s = chosen[0]
-    print("raw judge output:", repr(ollama.chat(args.judge, cluster.PROMPT.format(
-        question=r["question"], truth=r["truth"], answer=s["text"]))))
+    print("raw judge output:", repr(same.raw(r["question"], r["truth"], s["text"])))
 
 
 if __name__ == "__main__":

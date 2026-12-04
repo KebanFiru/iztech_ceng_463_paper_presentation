@@ -1,43 +1,15 @@
-"""Command line: download | reproduce | pull | run."""
+"""Command line: download | reproduce | pull | run. Argument parsing and printing only."""
 import argparse
-import hashlib
-import random
-import re
-import time
+import functools
 
-import requests
-
-from . import authors, config, ollama, paper
+from . import authors, config, paper
+from .download import download_authors_data
 from .metrics import evaluate
-from .records import read_records, write_records
-
-DRIVE_URL = ("https://drive.usercontent.google.com/download"
-             "?id=16ykjWpLV1bY82IRFpvMhzHyKIq9Me02J&export=download&confirm=t")
-SHA256 = "78e10b91a1e202e669e0acd2fa1b84b67aa3cd57def33e9e5655f0188691c239"
-
-
-def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
+from .ollama import OllamaClient
 
 
 def download(_):
-    path = config.AUTHORS_RAW
-    if not path.exists():
-        path.parent.mkdir(parents=True, exist_ok=True)
-        part = path.with_suffix(".part")
-        with requests.get(DRIVE_URL, stream=True, timeout=60) as r, open(part, "wb") as f:
-            r.raise_for_status()
-            for block in r.iter_content(1 << 20):
-                f.write(block)
-        part.replace(path)
-    if sha256(path) != SHA256:
-        raise SystemExit(f"{path}: SHA-256 mismatch; delete the file and download it again.")
-    authors.extract()
-    print("Authors' data ready:", config.AUTHORS)
+    print("Authors' data ready:", download_authors_data())
 
 
 def reproduce(_):
@@ -54,7 +26,7 @@ def reproduce(_):
 
 def pull(args):
     last = None
-    for msg in ollama.pull(args.model):
+    for msg in OllamaClient().pull(args.model):
         if msg.get("total"):
             line = f"{msg['status']} {100 * msg.get('completed', 0) // msg['total']}%"
         else:
@@ -64,43 +36,24 @@ def pull(args):
             last = line
 
 
-def run_path(name):
-    if not re.fullmatch(r"[\w.-]+", name):
-        raise SystemExit("A run name may only contain letters, digits, '.', '_' and '-'.")
-    return config.RUNS / f"{name}.jsonl"
-
-
 def run(args):
+    from .cluster import Verifier
     from .logits import LogitScorer
-    from .pipeline import run_question
+    from .pipeline import Pipeline, Sampler, SamplingSettings
+    from .runner import choose_questions, run_experiment, run_path
 
-    # questions and ground truths come from the authors' cache, so ids are comparable
-    source = authors.load("qwen", args.dataset, *authors.DEFAULTS["qwen"])
-    source = [r for r in source if r["truth"]]
-    chosen = random.Random(args.seed).sample(source, min(args.n, len(source)))
     out = run_path(args.name or f"{args.model.replace(':', '-').replace('/', '-')}_{args.dataset}")
-    done = read_records(out) if out.exists() else []
+    client = OllamaClient()
+    pipeline = Pipeline(Sampler(client, args.model),
+                        LogitScorer(args.model, n_gpu_layers=args.gpu_layers),
+                        Verifier(client, args.judge))
     settings = {"model": args.model, "judge": args.judge, "dataset": args.dataset,
                 "samples": args.samples, "temperature": args.temperature,
                 "max_tokens": args.max_tokens, "seed": args.seed}
-    if done and done[0].get("settings") != settings:
-        raise SystemExit(f"{out} was produced with different settings; pass a new name with --name.")
-    seen = {r["id"] for r in done}
-    scorer = LogitScorer(args.model, n_gpu_layers=args.gpu_layers)
-    todo = [r for r in chosen if r["id"] not in seen]
-    start = time.time()
-    for i, q in enumerate(todo, 1):
-        rec = run_question(scorer, q["id"], q["question"], q["truth"], n=args.samples,
-                           seed=args.seed, temperature=args.temperature,
-                           max_tokens=args.max_tokens, judge_model=args.judge)
-        rec["settings"] = settings
-        done.append(rec)
-        write_records(out, done)  # resumable after every question
-        eta = (time.time() - start) / i * (len(todo) - i)
-        mae = [s["check_mae"] for s in rec["samples"] if s["check_mae"] is not None]
-        print(f"[{i}/{len(todo)}] clusters={len(rec['clusters'])} "
-              f"correct={sum(bool(s['correct']) for s in rec['samples'])}/{args.samples} "
-              f"logprob gap={sum(mae) / max(len(mae), 1):.3f} remaining≈{eta / 60:.1f} min", flush=True)
+    done = run_experiment(
+        pipeline, choose_questions(args.dataset, args.n, args.seed),
+        SamplingSettings(args.samples, args.seed, args.temperature, args.max_tokens),
+        out, settings, report=functools.partial(print, flush=True))
     print("Result:", out)
     for method in ("energy_notebook", "entropy"):
         m = evaluate(done, method, underflow=False)

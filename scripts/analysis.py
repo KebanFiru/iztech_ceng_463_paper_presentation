@@ -4,6 +4,7 @@ import numpy as np
 from se import authors, paper
 from se.metrics import compute_metrics
 from se.scoring import METHODS, evaluate_arrays
+from se.stats import paired_bootstrap
 
 RESAMPLES = 1000
 
@@ -26,12 +27,7 @@ def main():
             for other in ("entropy", "cluster_size"):
                 lb, sb, ib = got[other]
                 assert ia == ib
-                rng = np.random.default_rng(0)
-                diff = []
-                for _ in range(RESAMPLES):
-                    k = rng.integers(0, len(la), len(la))
-                    diff.append(compute_metrics(la[k], sa[k])["auroc"] - compute_metrics(lb[k], sb[k])["auroc"])
-                lo, hi = np.percentile(diff, [2.5, 97.5])
+                lo, hi = paired_bootstrap(la, sa, lb, sb, resamples=RESAMPLES)
                 print(f"   energy - {other}: 95% CI [{100 * lo:+.1f}, {100 * hi:+.1f}]  "
                       f"questions with different labels: {100 * np.mean(la != lb):.1f}%")
 

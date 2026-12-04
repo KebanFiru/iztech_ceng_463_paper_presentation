@@ -17,12 +17,12 @@ def log_softmax_at(row, token, temperature=1.0):
 
 
 class LogitScorer:
-    def __init__(self, model, n_ctx=1024, n_threads=None, n_gpu_layers=0):
+    def __init__(self, model, model_path=None, n_ctx=1024, n_threads=None, n_gpu_layers=0):
         from llama_cpp import Llama
 
         self.model = model
         self.llm = Llama(
-            model_path=str(ollama.model_blob(model)), n_ctx=n_ctx, logits_all=True,
+            model_path=str(model_path or ollama.model_blob(model)), n_ctx=n_ctx, logits_all=True,
             n_threads=n_threads or int(os.getenv("SE_THREADS", "0")) or None,
             n_gpu_layers=n_gpu_layers, verbose=False,
         )
