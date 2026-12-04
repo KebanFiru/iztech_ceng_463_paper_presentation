@@ -16,8 +16,26 @@ Detailed summary and evidence: **[docs/SUMMARY.md](docs/SUMMARY.md)**.
 | 8.9–17.7 points better on single-cluster questions, where Entropy is blind | Absolute performance on that subset is moderate (AUROC 59–68) |
 | Almost no extra cost on an existing pipeline | Sampling and clustering costs remain; Qwen results do not match exactly |
 
-**Length control:** when Entropy is normalised for answer length it beats Energy on FPR@95, and the
-AUROC gap shrinks (summary, section 4).
+**Length control:** against a length-normalised Entropy the AUROC gap shrinks to 0.8–6.2 points (across label rules) and
+the FPR@95 advantage disappears.
+
+## Follow-up experiments
+
+Details, tables and figures: **[docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)**.
+
+| Experiment | Finding |
+|---|---|
+| Same label for all methods | Energy keeps its AUROC lead |
+| Mixture / two-stage score | No improvement |
+| Adaptive sampling (3, then all) | 33–52% fewer samples, −1.5 to −3.0 AUROC (needs `1/n`) |
+| Constant added to logits | Summed score depends on the logit zero point |
+| Pooling two models | Raw energies are not comparable across models |
+| SNNE, quantization, general-verifier, 200 questions, top-k/p | Not tried |
+| Human check of labels | Sheet prepared, not annotated |
+
+![Robustness to a logit shift](docs/figures/robustness_shift.png)
+
+Code structure: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 Results: [original_results/](original_results/README.md) (replication from the paper's data),
 [local_results/](local_results/README.md) (our local run). To produce everything: `scripts/finish.sh`.
@@ -46,6 +64,7 @@ Downloaded data and run files live in the `data` Docker volume.
 | `python -m se.cli run --n 20` | Run 20 TriviaQA questions with the local model |
 | `python -m se.cli run --n 20 --dataset csqa --name csqa20` | Chinese dataset |
 | `python scripts/analysis.py` | Control experiments and confidence intervals |
+| `python scripts/experiments.py` | Follow-up experiments into `docs/` (mount `./docs`) |
 | `python scripts/compare_variants.py` | Compare all preprocessing options |
 | `python -m pytest` | Tests |
 

@@ -79,8 +79,9 @@ while Energy uses the mean logit per token. After normalising Entropy too:
 | FPR@95: Entropy, normalised | **73.7** | **66.3** | **61.8** | **60.6** |
 | FPR@95: Energy | 74.0 | 69.5 | 65.0 | 63.7 |
 
-The AUROC gap shrinks to 1.2–6.1 points, and on FPR@95 normalised Entropy beats Energy in all four
-combinations. No confidence intervals were computed for these rows.
+The AUROC gap shrinks to 1.2–6.1 points (all CIs above zero; 0.8–6.2 across label rules). On FPR@95 normalised Entropy is ahead
+by point estimate in all four, but the CI excludes zero only on the two TriviaQA combinations.
+Details: [EXPERIMENTS.md](EXPERIMENTS.md), section 1.
 
 ## 5. Strengths
 
@@ -98,7 +99,12 @@ combinations. No confidence intervals were computed for these rows.
 ## 6. Weaknesses and open points
 
 - **The comparison is not length-fair.** Once the baseline is normalised, the AUROC advantage
-  shrinks and the FPR@95 advantage reverses (section 4).
+  shrinks and the FPR@95 advantage disappears (TriviaQA even favours the baseline).
+- **The score depends on the logits' zero point.** A constant added to all logits leaves the model
+  unchanged but can drive ERNIE AUROC from 80 to below 30.
+- **Raw energies are not comparable across models:** pooling two models drops the summed score's
+  AUROC to about 64. Per-model standardisation repairs only the (weaker) cluster-mean variant.
+- **The raw sum breaks with a variable number of samples** (near chance under adaptive sampling).
 - **The score over all questions relies largely on cluster size.** It is a *sum* over cluster
   members, so large clusters win. With the mean, AUROC drops to 57.5–66.1. A "cluster size" score
   that uses no logits reaches 71.8–79.6; on ERNIE CSQA its difference from Energy is not
@@ -120,12 +126,18 @@ combinations. No confidence intervals were computed for these rows.
   snippets, and we saw no license file in the repository.
 - **Labels are produced by a model,** so the accuracy measurements carry that model's errors.
 
+### Follow-up experiments
+
+Fixed labels do not change the AUROC conclusion; a tuned mixture and a two-stage rule do not improve
+on Energy; adaptive sampling saves 33–52% of samples for 1.5–3.0 AUROC points if the score is
+divided by the sample count. See [EXPERIMENTS.md](EXPERIMENTS.md).
+
 ## 7. Limits of our assessment
 
 - The paper's comparison mixes length-normalised and unnormalised scores.
 - The control scores (cluster size, frequency entropy, cluster mean) are our design.
-- Each method is judged on the label of the answer it picks (as in the notebook); over all
-  questions the Energy and Entropy labels differ for 1.7–4.2% of questions.
+- Sections 3–4 judge each method on the answer it picks (as in the notebook); Energy and Entropy
+  labels then differ for 1.7–4.2% of questions. Fixed labels are covered in EXPERIMENTS.md.
 - The analysis rests on the authors' samples; the local run is too small to confirm it independently.
 - We did not repeat the paper's "thinking" mode experiment (§4.3.3).
 
