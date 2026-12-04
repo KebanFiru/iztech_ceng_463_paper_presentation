@@ -1,5 +1,7 @@
 # Local experiment results (our own run)
 
+> **Source of the data:** the questions and correct answers in this folder are taken from the data released by the authors of the paper **Semantic Energy: Detecting LLM Hallucination Beyond Entropy** (Ma et al., arXiv:2508.14496, https://github.com/MaHuanAAA/SemanticEnergy); the questions come from their TriviaQA set. The model answers, logits, labels and metrics are from our own run.
+
 The method of **Semantic Energy: Detecting LLM Hallucination Beyond Entropy** with a local 4-bit qwen3:8b (Ollama + llama.cpp). These are **not** the paper's results. There are far too few questions to draw conclusions about the methods, and the labels come from a local judge model.
 
 ## qwen3-8b_triviaqa_20

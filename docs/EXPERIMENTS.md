@@ -17,7 +17,7 @@ ERNIE/TriviaQA. CSQA is Chinese SimpleQA.
 |---|---|
 | 1. One fixed answer/label per question | Done |
 | 1. Length-normalised entropy as baseline, with CIs | Done |
-| 1. Human check of the judge labels | **Prepared only**: `scripts/experiments.py` writes `results/human_check_sheet.csv` (50 rows, empty `human_label`); not committed because it quotes the authors' data |
+| 1. Human check of the judge labels | **Prepared only**: [results/human_check_sheet.csv](results/human_check_sheet.csv) has 50 rows (quoted from the authors' data) with empty `human_label` cells |
 | 2a. Mixture of cluster share and mean logit | Done |
 | 2b. Two-stage (agreement, then mean logit) | Done (our own formulation) |
 | 2c. SNNE-style pairwise similarity + logit | **Not done** (needs a similarity model and the method's exact formula) |

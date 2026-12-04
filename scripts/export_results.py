@@ -18,6 +18,10 @@ BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#a0a0a0"
 TITLE = "Semantic Energy: Detecting LLM Hallucination Beyond Entropy"
 NAMES = {("qwen", "csqa"): "Qwen3-8B / Chinese SimpleQA", ("qwen", "triviaqa"): "Qwen3-8B / TriviaQA",
          ("ernie", "csqa"): "ERNIE-21B-A3B / Chinese SimpleQA", ("ernie", "triviaqa"): "ERNIE-21B-A3B / TriviaQA"}
+SOURCE_NOTE = ("> **Source of the data:** the questions and correct answers in this folder are taken from "
+               f"the data released by the authors of the paper **{TITLE}** (Ma et al., arXiv:2508.14496, "
+               "https://github.com/MaHuanAAA/SemanticEnergy); the questions come from their TriviaQA set. "
+               "The model answers, logits, labels and metrics are from our own run.")
 PAIR = (("entropy", "Semantic Entropy", ORANGE), ("energy_notebook", "Semantic Energy", BLUE))
 
 
@@ -135,7 +139,8 @@ def local(out):
                 f"{100 * m[k]:.1f}" for k in ("auroc", "aupr", "fpr95")) + " |")
         lines.append("")
     (out / "README.md").write_text(
-        f"# Local experiment results (our own run)\n\nThe method of **{TITLE}** with a local 4-bit "
+        f"# Local experiment results (our own run)\n\n{SOURCE_NOTE}\n\n"
+        f"The method of **{TITLE}** with a local 4-bit "
         "qwen3:8b (Ollama + llama.cpp). These are **not** the paper's results. There are far too few "
         "questions to draw conclusions about the methods, and the labels come from a local judge model.\n\n"
         + "\n".join(lines), encoding="utf-8")

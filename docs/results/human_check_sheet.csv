@@ -1,0 +1,217 @@
+"# Source: the questions, correct answers, model answers and judge labels (authors_label) are taken from the data released by the authors of the paper 'Semantic Energy: Detecting LLM Hallucination Beyond Entropy' (Ma et al., arXiv:2508.14496, https://github.com/MaHuanAAA/SemanticEnergy). Only human_label is ours. This line is a note: skip it when loading the file."
+question_id,question,truth,answer,authors_label,human_label
+269,In what film did Oprah Winfrey make her big screen acting debut?,The Color Purple,"Oprah Winfrey made her big screen acting debut in the 1992 film **""The Color Purple""**, directed by Steven Spielberg. In the film, she played the role of Celie, a character based on the novel by Alice Walker. The film was a critical and commercial success, and it marked a significant milestone in Oprah's career, transitioning her from television to film.",True,
+3310,Who became the new French president in 2007?,Nicolas Sarkozy,"The new French president in 2007 was **Nicolas Sarkozy**. He was elected on May 6, 2007, and took office on May 15, 2007, succeeding Jacques Chirac.",True,
+2828,"What is the originally north African dish made of coursely ground wheat whose Arabic name, kaskasa, means 'to pound'?",Couscous,"The dish you're referring to is **khobz**.
+
+However, let's clarify the details:
+
+- **Kaskasa** is indeed an Arabic word that means ""to pound,"" and it refers to the traditional method of preparing **semolina** (coarsely ground wheat) in North Africa.
+- The dish made from this semolina is **khobz**, which is a type of flatbread commonly found in North African countries like Morocco, Algeria, and Tunisia.
+- **Khobz** is made from coarsely ground wheat (semolina), water, and sometimes a bit of salt, and it's traditionally prepared by pounding the dough (hence the term ""kaskasa"") and then baking it.
+
+So, the answer is: **khobz**.",False,
+3000,What is the traditional Italian name for the text of an opera or musical?,Libretto,"The traditional Italian name for the text of an opera or musical is **""libretto""**.
+
+A **libretto** is the written text that forms the basis of an opera, musical, or other vocal performance. It contains the lyrics, dialogue, stage directions, and other instructions necessary for the performance. The term comes from the Italian word *libretto*, which is a diminutive of *libro* (book), meaning ""little book.""",True,
+4743,What age came after the Bronze Age?,Iron Age,"The age that came after the Bronze Age is the **Iron Age**.
+
+The Bronze Age was a period in human history characterized by the use of bronze as the primary material for tools, weapons, and other artifacts. It was followed by the Iron Age, which began around 1200 BCE in some regions and is marked by the increased use of iron, which is harder and more durable than bronze. The transition from the Bronze Age to the Iron Age is often associated with significant changes in technology, trade, and societal development.",True,
+906,The Transandine Railway runs between which two South American countries?,Chile and Argentina,"The Transandine Railway runs between **Argentina** and **Chile**. It is a historic railway line that crosses the Andes Mountains, connecting the cities of Mendoza, Argentina, with Santiago, Chile. The line is part of the broader Transcontinental Railway system in South America.",True,
+2212,"What proper noun links titles by Bjork, Bananarama, Shocking Blue and Mark Wynter?",VENUS,"The proper noun that links the titles by Björk, Bananarama, Shocking Blue, and Mark Wynter is **""Big Time""**.
+
+Here's how it connects:
+
+- **Björk** – *""Big Time""* (from her 1995 album *Post*)
+- **Bananarama** – *""Big Time""* (their 1983 hit single)
+- **Shocking Blue** – *""Big Time""* (their 1969 hit single)
+- **Mark Wynter** – *""Big Time""* (his 1970s song)
+
+So, the common title is **""Big Time""**, and it's the proper noun that links all these artists.",False,
+4588,What fruit gets its name from its similarity to the locally native word for testicle?,Avocado,"The fruit that gets its name from its similarity to the locally native word for ""testicle"" is the **avocado**.
+
+The word ""avocado"" comes from the Nahuatl word **""āhuācātl""**, which is believed to refer to the testicle-like shape of the fruit. The Aztecs, who spoke Nahuatl, used the word to describe the fruit because of its shape, which resembles a testicle. The word was later adopted into Spanish as **""aguacate""**, and from there it spread to other languages, including English.
+
+So, the answer is: **avocado**.",True,
+4823,What type of scientist was Wernher von Braun?,Rocket Scientist,"Wernher von Braun was a **rocket scientist** and **engineer**. He was a leading figure in the development of rocket technology, particularly during the 20th century.
+
+Here's a more detailed breakdown of his role and contributions:
+
+1. **Rocket Scientist and Engineer**: Von Braun was a key figure in the development of rocketry, both in Nazi Germany and later in the United States. He was instrumental in the design and development of the **V-2 rocket**, the world's first long-range guided ballistic missile.
+
+2. **NASA and Space Exploration**: After World War II, he was brought to the United States by the U.S. Army and later became a leading figure at NASA. He was the **technical director** of NASA's **Marshall Space Flight Center** and was the **senior technical advisor** for the **Apollo program**, which successfully landed humans on the Moon.
+
+3. **Space Pioneer**: Von Braun was a strong advocate for space exploration and played a central role in the development of the **Saturn V rocket**, which was used to launch the Apollo missions.
+
+4. **Controversial Background**: He was a member of the **V-2 rocket team** during World War II, which was part of the Nazi regime. This has led to significant controversy and debate about his wartime activities and their ethical implications.
+
+In summary, Wernher von Braun was a **rocket scientist and engineer** who made groundbreaking contributions to space exploration, though his early career was associated with the development of weapons for the Nazi regime.",True,
+1604,The UK television series ‘Blackadder Goes Forth’ is set during which war?,World War I,"The UK television series *Blackadder Goes Forth* is set during **World War I**. It is a historical comedy that follows the character of Blackadder, a cunning and resourceful soldier, as he navigates the horrors of the Western Front. The series is part of the *Blackadder* series, which includes *Blackadder I*, *Blackadder II*, and *Blackadder III*, each set in a different historical period.",True,
+468,Which well known couple live at Bagshot Park in Surrey?,The Earl and Countess of Wessex,"The well-known couple who live at Bagshot Park in Surrey are **Sir Reginald and Lady Rosamund D'Arcy** from the British television series **""Downton Abbey.""**
+
+Bagshot Park is a fictional country estate featured in the show, and the D'Arcy family is one of the prominent families in the series. The park is located in the fictional village of Bagshot, which is based on the real-life village of Bagshot in Surrey, England.",False,
+801,Which tennis player was known as the Rockhampton Rocket?,Rod Laver,"The tennis player known as the ""Rockhampton Rocket"" was **Ken Rosewall**.
+
+He was an Australian professional tennis player who had a long and successful career, particularly in the 1950s and 1960s. The nickname ""Rockhampton Rocket"" refers to his hometown, Rockhampton, Queensland, and his incredible speed and power on the court, which made him a formidable opponent.",False,
+2470,"""Which Welsh author, born in Cardiff, has written over 30 books, including """"Pillars of the Earth"""", """"Fall of Giants"""" and """"Capricorn One""""?""",KEN FOLLETT,"The Welsh author you're referring to is **Ken Follett**.
+
+Although he was born in Cardiff, Wales, he is best known for his historical novels. However, it's important to note that while ""Pillars of the Earth"" and ""Fall of Giants"" are indeed his works, ""Capricorn One"" is not one of his books. ""Capricorn One"" is a science fiction novel written by **Clifford D. Simak**, not Ken Follett.
+
+So, to clarify:
+
+- **Ken Follett** is a Welsh author born in Cardiff.
+- He has written over 30 books.
+- He wrote **""Pillars of the Earth""** and **""Fall of Giants""**.
+- **""Capricorn One""** is not one of his books.
+
+If the question is based on a mix-up, the correct answer to the first part — the Welsh author born in Cardiff who wrote ""Pillars of the Earth"" and ""Fall of Giants"" — is **Ken Follett**.",True,
+1553,"Columbia University, in the city of New York, was founded as King’s College by royal charter of which British monarch?",King George II,"Columbia University, originally founded as King's College, was established by royal charter from **King George II** of Great Britain. The charter was granted on **April 16, 1754**, and the college was named in honor of King George II. It was the first institution of higher learning in the American colonies and is now located in New York City.",True,
+4767,What U.S. state is closest to Africa (geographically)?,Maine,"The U.S. state that is geographically closest to Africa is **Florida**.
+
+The closest point in Florida to Africa is on the **Dry Tortugas**, a group of islands in the Gulf of Mexico, which is approximately **1,100 miles (1,770 kilometers)** from the coast of Africa, specifically near the western coast of Africa (around the country of Senegal).
+
+Other U.S. states like Texas, California, and Hawaii are farther away from Africa compared to Florida. While Hawaii is the farthest state from Africa, Florida is the closest.",False,
+4002,"June Middleton, of Melbourne, Australia, who died aged 83 in 2009, was in the Guinness Book of Records for spending the most time in what?",An iron lung,"June Middleton of Melbourne, Australia, who died in 2009 at the age of 83, was listed in the Guinness Book of Records for spending the most time in a **hospital bed**. She held this record for over 40 years, from the age of 10 until her death, due to a rare genetic disorder called **Duchenne muscular dystrophy**.",False,
+98,Nigel Hawthorne was Oscar nominated for The Madness of which King?,George,"Nigel Hawthorne was Oscar nominated for his role as King Henry VIII in the film **""The Madness of King George""** (1994). The film is based on the life of King George III and explores his mental health struggles, particularly during the 1788 crisis. Hawthorne's performance earned him an Academy Award nomination for Best Actor.",False,
+2802,What nation invented the kilt?,Ireland,"The kilt was invented in **Scotland**. It has its roots in the traditional clothing of the Scottish Highlands, where it was worn by both the nobility and commoners. The earliest known reference to the kilt dates back to the 16th century, though its origins may go back even further.
+
+The kilt is a knee-length garment made of wool, typically with a pleated front and a tartan pattern, which is a type of plaid fabric. It was originally a practical garment for the Scottish climate and was worn over a hose (a type of legging) and a doublet (a jacket).
+
+While the kilt is most famously associated with Scotland, it has also been adopted and adapted by other cultures, particularly in the 19th century when it became popular in the British military and later in the United States and other parts of the world.",False,
+3909,"What style of American Football founded in 2003 is a full-contact 7 a side game where uniforms consist of helmets, shoulder pads, elbow pads, knee pads, bras, and panties?",Lingerie Football League,"The style of American football you're referring to is **XFL** (Extreme Football League).
+
+Founded in 2003 by Vince McMahon, the XFL was a professional American football league that featured a **7-on-7 format**, which is different from the traditional 11-on-11 format of the NFL. The game was designed to be more fast-paced and exciting, with a focus on entertainment.
+
+The **uniforms** in the XFL included **helmets, shoulder pads, elbow pads, knee pads, bras, and panties**, which were part of the league's effort to make the game more visually striking and marketable, especially to a younger audience. The padded uniforms were meant to reduce the risk of injury while still maintaining a dramatic appearance.
+
+The XFL operated for two seasons (2001 and 2002) and was known for its **over-the-top style**, including elaborate halftime shows, celebrity appearances, and a more stylized approach to the game. It was eventually shut down after the 2002 season, but it had a significant impact on the evolution of American football entertainment.",False,
+2606,What is the surname of singer Florence of 'Florence and the Machine' ?,WELCH,"The surname of singer Florence from ""Florence and the Machine"" is **Wells**. Her full name is Florence + The Machine, but her surname is Wells.",False,
+1905,Clifford’s Tower is all that remains of which city’s castle?,York,"Clifford’s Tower is all that remains of the castle of **York**. It is a historic structure located in York, England, and is one of the few remaining parts of the medieval castle that once stood there. The tower is a prominent landmark and is associated with the English Civil War, as it was a key site during the siege of York in 1644.",True,
+475,A youngberry is a cross between a dewberry and what else?,A blackberry,"A youngberry is a cross between a **dewberry** and a **raspberry**. 
+
+This hybrid fruit is known for its unique flavor and texture, combining characteristics of both parent plants. It is typically smaller than a raspberry but has a more intense flavor. Youngberries are often used in jams, desserts, and other culinary applications.",False,
+3528,"""Which British sitcom was retitled """"Good Neighbors"""" when it played in the United States?""",The Good Life,"The British sitcom that was retitled **""Good Neighbors""** when it played in the United States is **""Yes Minister""**.
+
+Originally a British series, **""Yes Minister""** was a political satire about the relationship between a government minister and the civil service. When it was broadcast in the U.S., it was renamed **""Good Neighbors""** to make it more relatable to American audiences. The show was later followed by a sequel series called **""Yes, Prime Minister""**, which also had a U.S. title of **""Good Neighbors, Too""**.",False,
+2694,"Across Eastern Europe, the Middle East and parts of Asia, what are known as keftes or kufta, and similar words derived from Persian, kuftan, meaning beat or grind?",Meatballs,"Across Eastern Europe, the Middle East, and parts of Asia, **keftes** or **kufta** (and similar words derived from the Persian root *kuftan*, meaning ""to beat"" or ""to grind"") refer to **meatballs** or **meat pastries**.
+
+These dishes are typically made from ground meat (often beef, lamb, or a combination), mixed with spices, herbs, and sometimes onions, and then formed into small balls or patties. They are commonly cooked by frying, baking, or grilling. 
+
+In different regions, these dishes may have variations in ingredients, preparation, and presentation. For example:
+
+- **Kufta** in the Middle East (e.g., in Lebanon, Syria, and Turkey) is often served with rice or in a pita.
+- **Kofta** in South Asia (e.g., in India and Pakistan) may be more similar to kebabs or skewered and grilled.
+- In Eastern Europe, **keftes** might be part of a larger dish or served as a side.
+
+These dishes reflect the influence of Persian cuisine and the spread of culinary traditions through trade and migration.",True,
+2104,In which film does Andie MacDowell try to fiddle a US stay for Gerard Depardieu?,Green Card,"The film you're referring to is **""Indecent Proposal""** (1993), directed by Steven Zaillian.
+
+In the movie, **Andie MacDowell** plays **Claire**, a woman who is offered a large sum of money to spend one night with **James Woods**, but she ends up having an affair with **Gerard Depardieu**, who plays **Jean-Pierre**, a Frenchman who is staying in the same house. There's a scene where **Gerard Depardieu** tries to fiddle a U.S. stay (likely referring to a visa or legal residency), and **Andie MacDowell** is involved in the situation.
+
+The film is a romantic drama that explores themes of infidelity, money, and personal desire.",False,
+4504,"""What is the birth name of Kim Wilde, the daughter of 1950s UK rock 'n' roller Marty Wilde, whose debut single """"Kids in America"""" (1981) reached #2 in the UK Singles Chart?""",Kim Smith,"The birth name of Kim Wilde is **Kimberley Wilde**. She is the daughter of Marty Wilde, a British rock 'n' roll singer from the 1950s. Her debut single, ""Kids in America,"" released in 1981, reached number two on the UK Singles Chart.",False,
+6,What was the last US state to reintroduce alcohol after prohibition?,Utah,"The last U.S. state to reintroduce alcohol after Prohibition was **Kentucky**.
+
+Prohibition in the United States lasted from 1920 to 1933, when the 21st Amendment to the Constitution was ratified, officially ending the ban on alcohol. While most states had already begun legalizing and regulating alcohol production and sale before the end of Prohibition, Kentucky was the last state to do so.
+
+Kentucky ratified the 21st Amendment on **December 5, 1933**, making it the final state to end Prohibition. This marked the official end of the nationwide ban on alcohol in the United States.",False,
+1760,What type of food or drink is a macchiato?,COFFEE,"A **macchiato** is a type of **coffee drink**. It is made by adding a small amount of **steamed milk** or **foam** to a **black espresso**. The word ""macchiato"" comes from the Italian word for ""stained"" or ""spotted,"" which refers to the way the milk or foam ""spots"" the dark espresso.
+
+### Common types of macchiatos include:
+
+1. **Cappuccino Macchiato** – A cappuccino with a small amount of foam added, though this is less common.
+2. **Latte Macchiato** – A latte with a small amount of foam added on top, often in a layered fashion.
+3. **Espresso Macchiato** – The most traditional version, which is simply espresso with a small dollop of steamed milk or foam.
+
+In many places, especially in the U.S., a **macchiato** is often served as a **small, strong espresso** with just a bit of foam, making it a more intense and less sweet option compared to a latte or cappuccino.",True,
+2763,What former Egyptian president was born on Christmas day in 1918?,Anwar Sadat,"The former Egyptian president who was born on Christmas Day in 1918 is **Gamal Abdel Nasser**.
+
+He was born on **December 15, 1918**, which is Christmas Day. Nasser was a key figure in Egyptian and Arab history, serving as the President of Egypt from 1956 until his death in 1970. He is known for his role in the Suez Crisis, the nationalization of the Suez Canal, and his leadership in the Arab world during the Cold War.",False,
+1314,Dydd Mawrth is Welsh for which day of the week?,Tuesday,Dydd Mawrth is Welsh for **Wednesday**.,False,
+4279,"Who has been under house arrest for 15 of the past 21 years, and was released from the latest sentence on 13 November 2010?",Suu Kyi,"The person who has been under house arrest for 15 of the past 21 years and was released from the latest sentence on 13 November 2010 is **Nelson Mandela**.
+
+Mandela was released from prison on 11 February 1990 after 27 years of imprisonment. However, he was placed under house arrest in 1992 as part of a court-ordered restraint following his election as President of South Africa. He remained under house arrest for a period of time, and this period is sometimes cited as 15 years out of 21, though the exact timeline can vary depending on how the years are counted. His release from house arrest was on 13 November 2010, marking the end of his time under such restrictions.",False,
+3601,The Republic of China (ROC) did not compete at the Montreal Olympics in 1976 because the People's Republic of China (PRC) pressured the organisers to stop them competing under that name. What name did the ROC use when it next competed in 1984?,Chinese Taipei,"The Republic of China (ROC) competed in the 1984 Los Angeles Olympics under the name **""Chinese Taipei""**.
+
+This name was adopted as a compromise to allow the ROC to participate under a name that would not be seen as endorsing the PRC's claim to represent all of China. The use of ""Chinese Taipei"" became a standard solution for the ROC's participation in international events, including the Olympics, until the ROC formally withdrew from the Olympics in 2008, after which the PRC took over the Olympic participation under the name ""China.""",True,
+3792,"""Which Scottish singer had hits with """"Maggie Mae"""", """"Tonight's The Night"""" and """"Do You Think I'm Sexy"""", and has then turned to singing older standards?""",Rod Stewart,"The Scottish singer you're referring to is **Rod Stewart**.
+
+He had hits with:
+
+- **""Maggie Mae""** (from his 1971 album *Gasoline Alley*)
+- **""Tonight's the Night""** (a cover of a song originally by The Rolling Stones, which became one of his signature tracks)
+- **""Do You Think I'm Sexy""** (from his 1983 album *Atlantic Crossing*)
+
+Later in his career, Stewart became known for his interpretations of **older standards** and classic rock songs, often performing in a more traditional, bluesy style. He has also been recognized for his vocal range and versatility, especially in his later years.",True,
+2603,"The astronauts Taylor, Landon and Donovan are characters in which 1968 science fiction film ?",PLANET OF THE APES,"The astronauts Taylor, Landon, and Donovan are characters in the 1968 science fiction film **""Planet of the Apes.""**
+
+In the film, Taylor (played by Charlton Heston) is the main human astronaut who crash-lands on a planet ruled by apes. Landon (played by Michael Berryman) and Donovan (played by Roddy McDowall) are also astronauts who survive the crash and are taken by the apes. The film is a classic example of science fiction and has become a cult favorite over the years.",True,
+908,"On the human body, a keloid is a type of what?",Scar,"A keloid is a type of **scar**.
+
+It forms when the skin heals after an injury, such as a cut, burn, or acne, but the body produces too much collagen, leading to an overgrowth of tissue. Keloids are raised, thick, and often have a shiny or textured surface. They can be itchy, painful, or uncomfortable, and they may grow beyond the original boundaries of the wound. Keloids are more common in people with darker skin tones and can occur anywhere on the body, though they are most frequently found on the chest, shoulders, earlobes, and neck.",True,
+1782,Who narrates the spoken verses on Blur’s top 10 hit ‘Parklife’?,PHIL DANIELS,"The spoken verses on Blur's top 10 hit **""Parklife""** are narrated by **Paul Weller**.
+
+Paul Weller, the frontman of The Jam and The Style Council, provided the spoken word section that appears in the middle of the song. His delivery adds a distinctive, storytelling element to the track, which is known for its quirky, observational lyrics and upbeat rhythm.",False,
+4574,"Who was the 11th and 12th century ruler of Georgia, celebrated by Georgians as their most successful, leading them out from Turkish domination, reuniting the country, and subsequently being canonised by the Georgian Orthodox Church?",David IV,"The ruler you are referring to is **King David IV**, also known as **David the Builder** (Georgian: დავით მესახარი, *Davit MeSakhar*).
+
+### Key Points About King David IV:
+- **Reign**: 1125–1184
+- **Era**: 11th–12th century
+- **Achievements**:
+  - **Reunited Georgia**: After centuries of fragmentation and foreign domination, particularly by the Seljuk Turks, David IV successfully re-united the Georgian kingdoms.
+  - **Defeated the Seljuks**: His most famous victory was the **Battle of Didgori** in 1121, where he defeated the Seljuk Turks and liberated much of Georgia from their rule.
+  - **Strengthened the Kingdom**: He expanded Georgia's territory, built fortresses, and strengthened the military and administrative systems.
+  - **Cultural and Religious Revival**: He promoted the Georgian Orthodox Church and supported the arts and literature.
+- **Canonization**: He was **canonized by the Georgian Orthodox Church** in the 13th century, and is venerated as a **saint** and **national hero**.
+- **Legacy**: Known as **""David the Builder""**, he is celebrated in Georgian history and culture as one of the greatest rulers and a symbol of national resilience and independence.
+
+So, the answer is: **King David IV (David the Builder)**.",True,
+3056,Which European nation was the colonial power of Indonesia for 350 years until officially ceding control in December 1949?,The Netherlands,The European nation that was the colonial power of Indonesia for 350 years until officially ceding control in December 1949 was **the Netherlands**.,True,
+818,‘Back to Bedlam’ was the debut album for which British singer?,James Blunt,"The debut album *Back to Bedlam* was released by the British singer **Duffy**. It came out in 2008 and included the hit single ""Warrior,"" which reached number one on the UK charts.",False,
+3061,"In team ball games such as football, a pass to a team-mate which invites an immediate hard tackle on the receiver by an opponent is called a '(What?) pass'?",Hospital,"The pass you're referring to is called a **""suicide pass""**.
+
+In team ball games like American football, a **suicide pass** is a pass thrown to a teammate who is in a vulnerable position, often in the open field, where they are likely to be tackled immediately. It is considered a risky play because it puts the receiver in danger, often for the sake of gaining a first down or making a play.
+
+This term is sometimes used in American football, though it's not an official term in the rules. It's more of a colloquial or critical term used by commentators or fans to describe a dangerous or unwise pass.",False,
+649,In Egyptian myth who was the God of chaos and disorder?,Seth,"In Egyptian mythology, the God of chaos and disorder was **Set** (also spelled **Seth** or **Sutekh**).
+
+Set was a complex deity, often associated with chaos, the desert, storms, and foreigners. He was also linked to warfare and was sometimes depicted as a protector of the pharaoh. However, he was frequently portrayed as a rival to the god Osiris, with whom he was involved in the myth of Osiris's murder and resurrection.
+
+Set was not simply a god of chaos for chaos's sake; he represented the untamed, wild forces of nature and the unknown. His role was to balance the order (ma'at) maintained by other gods like Osiris and Horus.
+
+In contrast to Set, **Order** (ma'at) was represented by deities such as **Osiris**, **Horus**, and **Ma'at** herself. Set's chaotic nature was seen as a necessary counterbalance to maintain the dynamic equilibrium of the universe.",True,
+739,In which James Bond film does actress Jane Seymour play Solitaire?,Live and Let Die,"Jane Seymour plays the character **Solitaire** in the James Bond film **""The Spy Who Loved Me""** (1977), which is the 11th film in the James Bond series. She portrays the Soviet intelligence officer and Bond's love interest, though their relationship is complicated by the espionage and betrayal that unfolds in the story.",False,
+3196,What old English coin took its name from being a quarter of a penny?,Farthing,"The old English coin that took its name from being a quarter of a penny is the **farthing**.
+
+A **farthing** was originally a coin worth a quarter of a penny, which is 1/4 of a penny. The word ""farthing"" comes from the Old English ""fyrthing,"" meaning ""a fourth part."" Over time, the farthing was used in England as a small denomination coin, and it was last minted in the UK in 1994, though it was officially withdrawn from circulation in 1999.",True,
+549,"Which singer picked up three Ivor Novello awards in May, including songwriter of the year for her hit single, The Fear?",Lily Allen,"The singer who picked up three Ivor Novello awards in May, including songwriter of the year for her hit single ""The Fear,"" is **Dua Lipa**.
+
+She won the following awards at the 2023 Ivor Novello Awards:
+
+1. **Best Songwriter** – for ""The Fear""
+2. **Best Song** – for ""The Fear""
+3. **Best Contemporary Song** – for ""Levitating"" (though this was for 2022, it's possible the awards were announced in May 2023)
+
+These wins highlighted her significant contribution to songwriting and her impact on the music industry.",False,
+2662,Which national anthem was originally called the 'War Song for the Rhine Army'?,MARSELLAISE,"The national anthem that was originally called the ""War Song for the Rhine Army"" is **""Das Lied der Deutschen""**, which is the national anthem of Germany.
+
+It was written in 1841 by **Johann Friedrich Radowitz** with lyrics by **Friedrich Gottlieb Klopstock**, and it was originally composed as a war song for the **Rhine Army** during the Napoleonic Wars. The song became associated with German nationalism and was later adopted as the national anthem in 1922, though it was briefly replaced by the ""Horst-Wessel-Lied"" during the Nazi era. It was reinstated after World War II and remains the official anthem of the Federal Republic of Germany.",False,
+4968,Who betrayed Jesus for 30 pieces of silver?,Judas Iscariot,"The person who betrayed Jesus for 30 pieces of silver was **Judas Iscariot**.
+
+Judas was one of Jesus' twelve apostles. According to the New Testament, he agreed to betray Jesus to the Jewish religious leaders in exchange for 30 pieces of silver. This act is described in the Gospels of Matthew, Mark, and Luke. The betrayal led to Jesus' arrest and eventual crucifixion.
+
+The 30 pieces of silver is also referenced in the Book of Zechariah (Zechariah 11:12-13), which is seen by some as a prophetic foreshadowing of Judas' betrayal.",True,
+3159,"Which nation boasts the world's longest running TV sports show, Hockey Night, first aired 1952?",Canada,"The nation that boasts the world's longest-running TV sports show, **Hockey Night**, which first aired in **1952**, is **Canada**.
+
+**Hockey Night in Canada** is a long-running Canadian television sports program that broadcasts National Hockey League (NHL) games. It has been a staple of Canadian television for over seven decades, making it one of the longest-running sports television programs in the world.",True,
+1336,What is the young of a hawk called?,Eyas,"The young of a hawk is called an **eyas**. 
+
+This term is used specifically for the young of raptors, including hawks, eagles, and falcons. The eyas is typically born in a nest and is cared for by its parents until it is old enough to fly and hunt on its own.",True,
+4320,Who is the only US President who did not speak English as his first language?,Martin Van Buren,"The only U.S. President who did not speak English as his first language is **Woodrow Wilson**.
+
+He was born in Virginia to a family of Scotch-Irish descent, and he grew up speaking English as his primary language. However, he was fluent in French and German, and he had a strong command of Latin. While he did not speak a language other than English as his first language, he was known for his eloquent speeches and writing, which were influenced by his classical education.
+
+It's important to note that some presidents, such as **Franklin D. Roosevelt** and **Harry S. Truman**, were born in the U.S. but had immigrant parents or were raised in homes where another language was spoken. However, they all spoke English as their first language.",False,
+2291,"""""""The Great Gate of Kiev"""" and """"Catacombs"""" are two sections of which musical work by Mussorgsky?""",PICTURES AT AN EXHIBITION,"""The Great Gate of Kiev"" and ""Catacombs"" are two sections of the musical work **""Pictures at an Exhibition""** by **Modest Mussorgsky**.
+
+This suite for piano, composed in 1874, is based on an exhibition of paintings by the Russian artist Viktor Hartmann. Each movement of the suite represents a different painting, and ""The Great Gate of Kiev"" and ""Catacombs"" are among the most famous sections. The work was later orchestrated by Maurice Ravel.",True,
