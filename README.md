@@ -4,6 +4,19 @@ Replication and demo environment for Ma et al., *Semantic Energy: Detecting LLM 
 Beyond Entropy* ([arXiv:2508.14496](https://arxiv.org/abs/2508.14496),
 [authors' repository](https://github.com/MaHuanAAA/SemanticEnergy)).
 
+## Where the data comes from
+
+The paper's authors (Ma et al., arXiv:2508.14496) released their data in
+[MaHuanAAA/SemanticEnergy](https://github.com/MaHuanAAA/SemanticEnergy).
+
+| In this repository | Taken from the authors | Ours |
+|---|---|---|
+| [local_results/](local_results/README.md) | Questions and correct answers (their TriviaQA set) | Model answers, logits, labels, metrics |
+| [docs/results/human_check_sheet.csv](docs/results/human_check_sheet.csv) | Questions, correct answers, model answers, judge labels | Row selection; the empty `human_label` column |
+| [original_results/](original_results/README.md) | The underlying cached model outputs | Recomputed tables and plots |
+| [docs/results/](docs/results/), [docs/figures/](docs/figures/) (other files) | The underlying cached model outputs | Follow-up experiments |
+| `src/se/paper.py` | The numbers reported in the paper | – |
+
 ## Goal
 
 Build a replication of the paper and **compare the strengths and weaknesses** of the method.
@@ -140,4 +153,5 @@ clustering) agreement is weak, so do not trust local CSQA results.
 **Memory:** do not use the "Live demo" tab while `run` is going in a terminal; llama.cpp would load
 a second copy of the model (~5 GB).
 
-The authors' repository had no license file; the downloaded data is not added to git.
+The authors' repository had no license file. The full downloaded data is not added to git; the
+excerpts that are included are listed under "Where the data comes from".
